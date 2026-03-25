@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Essência App | Completa</title>
+    
+    <!-- Fontes e Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GSAP para Animações -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        :root {
+            --azul: #4682b4;
+            --azul-claro: #f0f7ff;
+            --amarelo: #fdbd10;
+            --branco: #ffffff;
+            --texto: #2c3e50;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Comfortaa', cursive;
+            background-color: var(--azul-claro);
+            color: var(--texto);
+            height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+
+        /* Moldura do Telemóvel */
+        #app-container {
+            width: 100%; max-width: 380px; height: 90vh;
+            background: white; border-radius: 45px;
+            position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            overflow: hidden; border: 8px solid #333;
+        }
+
+        .screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            padding: 25px; display: none; flex-direction: column;
+            background: white; overflow-y: auto;
+        }
+
+        .active { display: flex !important; z-index: 10; }
+
+        /* BOLINHAS DECORATIVAS */
+        .dot { position: absolute; border-radius: 50%; z-index: 0; pointer-events: none; }
+        .dot-yellow { background: var(--amarelo); opacity: 0.2; }
+        .dot-blue { background: var(--azul); opacity: 0.15; }
+
+        .content-wrapper { position: relative; z-index: 5; width: 100%; }
+
+        h2 { font-family: 'Sniglet', cursive; color: var(--azul); text-align: center; margin-bottom: 15px; }
+        
+        .btn { 
+            width: 100%; padding: 16px; border-radius: 50px; border: none; 
+            background: var(--azul); color: white; font-family: 'Sniglet', cursive; 
+            font-size: 1.1rem; cursor: pointer; margin-bottom: 12px;
+            box-shadow: 0 4px 15px rgba(70, 130, 180, 0.2);
+        }
+        .btn-secondary { background: var(--amarelo); }
+        .btn-outline { background: transparent; border: 2px solid var(--azul); color: var(--azul); }
+
+        input, textarea { 
+            width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 15px; 
+            border: 1px solid #eee; font-family: 'Comfortaa', cursive;
+        }
+
+        /* Estilo da Galeria */
+        .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .photo-item { border-radius: 15px; overflow: hidden; height: 110px; border: 3px solid transparent; }
+        .photo-item.selected { border-color: var(--azul); }
+        .photo-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Estilo da Secção QUEM SOMOS */
+        .about-img { width: 100%; height: 200px; object-fit: cover; border-radius: 25px; margin-bottom: 20px; border: 5px solid var(--azul-claro); }
+        .service-badge { display: inline-block; background: var(--azul-claro); padding: 8px 15px; border-radius: 20px; font-size: 0.7rem; margin: 3px; color: var(--azul); font-weight: bold; }
+
+        @keyframes bounceMascot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .mascote-img { animation: bounceMascot 2.5s infinite ease-in-out; }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <!-- ECRÃ 1: LOGIN -->
+        <div id="screen-login" class="screen active" style="justify-content: center; align-items: center;">
+            <div class="dot dot-yellow" style="width: 120px; height: 120px; top: -20px; right: -30px;"></div>
+            <img src="logo.png" style="width: 190px; margin-bottom: 25px; mix-blend-mode: multiply;">
+            <h2>Bem-vindos!</h2>
+            <input type="email" placeholder="Seu Email">
+            <input type="password" placeholder="Senha">
+            <button class="btn" onclick="showScreen('screen-home')">ENTRAR</button>
+            <img src="mascoteessenciajoi.png" class="mascote-img" style="width: 75px; margin-top: 20px;">
+        </div>
+
+        <!-- ECRÃ 2: HOME -->
+        <div id="screen-home" class="screen" style="justify-content: center; align-items: center;">
+            <div class="dot dot-blue" style="width: 150px; height: 150px; top: 10%; left: -50px;"></div>
+            <h2>Olá, Família!</h2>
+            <p style="margin-bottom: 30px; text-align: center; opacity: 0.7;">O que vamos criar hoje?</p>
+            <button class="btn" onclick="showScreen('screen-code')">VER MEU ENSAIO</button>
+            <button class="btn btn-secondary" onclick="showScreen('screen-agendar')">AGENDAR NOVO</button>
+            <button class="btn btn-outline" onclick="showScreen('screen-about')">A NOSSA ESSÊNCIA</button>
+            <p onclick="showScreen('screen-login')" style="margin-top: 20px; color: #bbb; cursor: pointer; font-size: 0.8rem;">Sair</p>
+        </div>
+
+        <!-- ECRÃ 3: QUEM SOMOS (NOVO) -->
+        <div id="screen-about" class="screen">
+            <div class="dot dot-yellow" style="width: 80px; height: 80px; bottom: 20px; right: 10px;"></div>
+            <div class="content-wrapper">
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <i class="fas fa-arrow-left" onclick="showScreen('screen-home')" style="cursor:pointer; color: var(--azul);"></i>
+                    <h2 style="flex:1; margin: 0; font-size: 1.4rem;">Quem Somos</h2>
+                </div>
+                <img src="DSCF9670.JPG" class="about-img">
+                <p style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 15px;">
+                    A <b>Essência</b> nasceu da vontade de parar o tempo. Acreditamos que a fotografia é o bilhete de regresso para um sentimento que já foi vivido.
+                </p>
+                <p style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px; color: var(--azul); font-weight: bold;">
+                    "Mais do que imagens, captamos memórias afetivas."
+                </p>
+                <p style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 10px;">O que fazemos:</p>
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <span class="service-badge">Newborn</span>
+                    <span class="service-badge">Crianças</span>
+                    <span class="service-badge">Família</span>
+                    <span class="service-badge">Grávidas</span>
+                    <span class="service-badge">Mini-Vídeos</span>
+                </div>
+                <button class="btn" onclick="showScreen('screen-agendar')">AGENDAR AGORA</button>
+            </div>
+        </div>
+
+        <!-- ECRÃ 4: AGENDAR -->
+        <div id="screen-agendar" class="screen">
+            <div class="content-wrapper">
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <i class="fas fa-arrow-left" onclick="showScreen('screen-home')" style="cursor:pointer; color: var(--azul);"></i>
+                    <h2 style="flex:1; margin: 0;">Nova Sessão</h2>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                    <div style="border:1px solid #eee; padding:10px; border-radius:10px; text-align:center;">Newborn</div>
+                    <div style="border:1px solid #eee; padding:10px; border-radius:10px; text-align:center;">Família</div>
+                </div>
+                <input type="date">
+                <textarea rows="3" placeholder="Sua ideia..."></textarea>
+                <button class="btn" onclick="showScreen('screen-success')">SOLICITAR</button>
+            </div>
+        </div>
+
+        <!-- ECRÃ 5: SUCESSO -->
+        <div id="screen-success" class="screen" style="justify-content: center; align-items: center; text-align: center;">
+            <h2>Pedido Enviado!</h2>
+            <img src="mascoteessenciajoi.png" style="width: 100px; margin: 20px 0;">
+            <button class="btn" onclick="showScreen('screen-home')">VOLTAR</button>
+        </div>
+
+        <!-- ECRÃ 6: CÓDIGO -->
+        <div id="screen-code" class="screen" style="justify-content: center; align-items: center;">
+            <h2>Aceder ao Ensaio</h2>
+            <input type="text" id="ensaioCode" placeholder="CÓDIGO" style="text-align: center; letter-spacing: 5px;">
+            <button class="btn" onclick="showScreen('screen-gallery')">REVELAR</button>
+        </div>
+
+        <!-- ECRÃ 7: GALERIA -->
+        <div id="screen-gallery" class="screen">
+            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                <i class="fas fa-arrow-left" onclick="showScreen('screen-home')" style="cursor:pointer; color: var(--azul);"></i>
+                <h2 style="flex:1; margin: 0;">Fotos</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="photo-item" onclick="this.classList.toggle('selected')"><img src="PHOT9545.JPG"></div>
+                <div class="photo-item" onclick="this.classList.toggle('selected')"><img src="DSCF9315.JPG"></div>
+                <div class="photo-item" onclick="this.classList.toggle('selected')"><img src="PHOT9366.JPG"></div>
+                <div class="photo-item" onclick="this.classList.toggle('selected')"><img src="DSCF9363.JPG"></div>
+            </div>
+            <button class="btn btn-secondary" style="margin-top: 20px;">TRANSFERIR</button>
+        </div>
+
+    </div>
+
+    <script>
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const nextScreen = document.getElementById(screenId);
+            if (nextScreen) {
+                nextScreen.classList.add('active');
+                gsap.fromTo(nextScreen, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4 });
+            }
+        }
+
+        function animateDots() {
+            gsap.to(".dot", {
+                y: "random(-15, 15)", x: "random(-10, 10)",
+                duration: "random(3, 5)", repeat: -1, yoyo: true, ease: "sine.inOut"
+            });
+        }
+        window.onload = animateDots;
+    </script>
+</body>
+</html>
